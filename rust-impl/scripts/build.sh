@@ -442,6 +442,9 @@ if [ "$CLEAN" = true ]; then
     cargo clean
 fi
 
+# sherpa-rs-sys copies shared libraries into deps/ without creating it first
+mkdir -p "target/${BUILD_MODE}/deps"
+
 # Build
 log_info "Building in ${BUILD_MODE} mode..."
 

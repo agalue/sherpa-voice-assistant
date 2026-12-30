@@ -505,6 +505,14 @@ The wrapper script automatically sets `LD_LIBRARY_PATH` to find libraries in `~/
 
 ## Troubleshooting
 
+### `sherpa-rs-sys` Fails to Copy a Library
+
+If the build panics with `Failed to copy ... to .../target/debug/deps/...`, the `deps` directory is probably missing. `sherpa-rs-sys` 0.6.8 doesn't create it before copying its shared libraries. `scripts/build.sh` handles this, but when running `cargo` directly (for example after `cargo clean` or on a fresh clone), create it first:
+
+```bash
+mkdir -p target/debug/deps    # use target/release/deps for release builds
+```
+
 ### No Audio Input
 
 1. Check microphone permissions
