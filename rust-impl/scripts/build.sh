@@ -476,10 +476,11 @@ if [[ "$BUILD_MODE" == "release" && "$OS" != "Darwin" ]]; then
     export RUSTFLAGS="${RUSTFLAGS:-} -C target-cpu=native"
 fi
 
-# For Linux CUDA builds, set rpath to find libraries relative to the binary
+# Linux builds link sherpa-onnx dynamically (CPU and CUDA alike), so set rpath
+# to find the libraries relative to the binary
 # This embeds the library search path directly into the binary
-if [[ "$OS" == "Linux" && "$USE_CUDA" == "true" ]]; then
-    log_info "Setting rpath for CUDA libraries..."
+if [[ "$OS" == "Linux" ]]; then
+    log_info "Setting rpath for sherpa-onnx libraries..."
     # Use $ORIGIN to make the path relative to the binary location
     export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-Wl,-rpath,\$ORIGIN"
 fi
